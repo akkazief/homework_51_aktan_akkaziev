@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>Title</title>
+</head>
+<body class="bg-dark">
+    <header class="container mb-5 bg-gray">
+        <nav class="navbar navbar-expand-lg bg-secondary justify-content-center">
+            <a href="{% url 'create' %}" class="text-decoration-none text-white">Создать нового</a>
+        </nav>
+    </header>
+    <div class="container text-center text-light">
+        <div class="row">
+            <div class="col">
+                <img src="{% static avatar %}" alt="avatar" width="200" height="200">
+                <div>Статус: {{ status }}</div>
+                <div>{{ message }}</div>
+            </div>
+            <div class="col">
+             <p>Имя: {{ name }}  </p>
+             <p> Возраст: {{ age }} </p>
+             <p> Сытость: {{ satiety }} / 100</p>
+            <p>Уровень счастья: {{ happiness }} / 100</p>
+            </div>
+        </div>
+
+
+        <div class="mt-5 pt-5">
+            <form method="POST">
+                {% csrf_token %}
+
+            <select name="action" class="form-select bg-secondary text-white ">
+              <option selected>Действия с котом</option>
+              <option value="feed">покормить</option>
+              <option value="play">поиграть</option>
+              <option value="sleep">уложить спать</option>
+            </select>
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-outline-light btn-lg">Подтвердить</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
