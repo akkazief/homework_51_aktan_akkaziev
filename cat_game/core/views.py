@@ -2,7 +2,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 
 from core.cats_db import CatsDb
-from core.models.cat import Cat
+from core.services.cat import Cat
 
 
 def create(request):
